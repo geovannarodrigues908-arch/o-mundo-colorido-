@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cores da Igualdade e Liberdade</title>
+    <style>
+        /* ESTILOS CSS */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #6c5ce7;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .color-swatch {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.1s, border-color 0.2s;
+        }
+
+        .color-swatch.selected {
+            border-color: #6c5ce7;
+            transform: scale(1.1);
+        }
+        
+        .brush-size-control {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: #6c5ce7;
+        }
+
+        #brushSize {
+            width: 150px;
+        }
+
+        #coloringCanvas {
+            border: 5px solid #6c5ce7;
+            background-color: white; /* Cor padrão se imagem não carregar */
+            cursor: crosshair;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .drawing-caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00b894;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button.clear-button {
+            background-color: #ff7675;
+        }
+        button.clear-button:hover {
+            background-color: #e15c5b;
+        }
+
+        button:hover {
+            background-color: #00997a;
+        }
+
+        #finalMessage {
+            margin-top: 30px;
+            font-size: 1.6em;
+            color: #d63031;
+            font-weight: bold;
+            display: none;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.5;
+            padding: 15px;
+            border: 2px solid #d63031;
+            border-radius: 10px;
+            background-color: #ffebee;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.2);
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cores da Igualdade e Liberdade</h1>
+
+    <div class="controls">
+        <h2>Escolha sua cor:</h2>
+        <div class="color-palette" id="colorPalette">
+            </div>
+        <div class="brush-size-control">
+            <label for="brushSize">Tamanho do Pincel:</label>
+            <input type="range" id="brushSize" min="5" max="50" value="10">
+        </div>
+    </div>
+
+    <canvas id="coloringCanvas" width="500" height="500"></canvas>
+    
+    <p class="drawing-caption">
+        O mundo seria mais lindo, se tivesse mais cor, diga não ao preconceito e sim à liberdade.
+    </p>
+
+    <div class="action-buttons">
+        <button class="clear-button" onclick="clearCanvas()">Limpar Tela</button>
+        <button onclick="showFinalMessage()">Finalizar Pintura</button>
+    </div>
+
+    <p id="finalMessage">O passado pode nos ensinar, mas é o presente que nos dá o poder de moldar quem somos e quem seremos.</p>
+
+    <audio id="background-music" loop autoplay>
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script>
+        // JAVASCRIPT: LÓGICA DA PINTURA
+        
+        const canvas = document.getElementById('coloringCanvas');
+        const ctx = canvas.getContext('2d');
+        const brushSizeInput = document.getElementById('brushSize');
+        const color
